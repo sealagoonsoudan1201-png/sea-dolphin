@@ -248,6 +248,22 @@ section{padding-block:72px}
 .ft .wrap{padding-top:26px}
 .ft a{color:#A9D6F5}
 .ft-wave{display:block;width:100%;height:34px}
+
+/* lagoon演出（2026-12-12）：泡のゆらぎ・波の横移動・水深グラデーション。暗くなりすぎない明るい浅瀬の範囲に収める */
+html{background:#E2F7F0}
+body{background:linear-gradient(180deg,#E2F7F0 0%,#CDEEF6 34%,#A9DFF0 68%,#84CBE6 100%)}
+.hero{background:linear-gradient(178deg,var(--lagoon) 0%,var(--foam) 52%,var(--lagoon2) 88%,transparent 100%)}
+.media{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--foam) 55%,transparent))}
+.waves{left:-6%;right:-6%;color:#E0F5F1}
+.waves svg{animation:wave-sway 16s ease-in-out infinite alternate;will-change:transform}
+.ft-wave{animation:wave-sway 18s ease-in-out infinite alternate-reverse;will-change:transform}
+@keyframes wave-sway{from{transform:translateX(-1.8%)}to{transform:translateX(1.8%)}}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}50%{transform:translate(10px,-34vh);opacity:.55}85%{opacity:.4}100%{transform:translate(-8px,-68vh);opacity:0}}
+:root[data-theme="dark"] body{background:linear-gradient(180deg,#103A55 0%,#0D3350 45%,#0A2E47 100%)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{background:linear-gradient(180deg,#103A55 0%,#0D3350 45%,#0A2E47 100%)}}
+:root[data-theme="dark"] .waves{color:var(--bg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .waves{color:var(--bg)}}
+@media (prefers-reduced-motion:reduce){.bubbles{display:none}.waves svg,.ft-wave{animation:none}}
 </style>
 </head>
 <body>
@@ -420,6 +436,16 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
   try{navigator.clipboard.writeText(t).then(done,()=>sel(b))}catch(e){sel(b)}
   function sel(btn){const el=btn.previousElementSibling;const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
 }));
+</script>
+
+<script>
+/* lagoon演出：ヒーローの泡を控えめに増やす（既存6個＋14個） */
+(function(){var box=document.querySelector('.bubbles');if(!box)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+for(var i=0;i<14;i++){var sp=document.createElement('span');var size=5+Math.random()*15;
+sp.style.left=(Math.random()*97)+'%';sp.style.width=size+'px';sp.style.height=size+'px';
+sp.style.animationDuration=(9+Math.random()*8)+'s';sp.style.animationDelay=(-Math.random()*14)+'s';
+box.appendChild(sp);}})();
 </script>
 
 </body>
